@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>ПервыйКод</h1>
+    <p class="hero-subtitle">Начни программировать на Python с нуля</p>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <div class="card-icon"></div>
+        <h2>Обучающие статьи</h2>
+        <p>Освойте Python на реальных примерах и подробных объяснениях</p>
+        <a href="{{ url_for('articles') }}" class="btn">Читать статьи</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon"></div>
+        <h2>Тесты по темам</h2>
+        <p>Проверяйте свои знания и закрепляйте материал через систему тестирования</p>
+        <a href="{{ url_for('tests') }}" class="btn">Решать тесты</a>
+    </div>
+</div>
+
+<!-- Блок статистики -->
+<div class="stats-preview">
+    <h3>Ваши текущие результаты</h3>
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">{{ articles_read }}</div>
+            <div class="stat-label">Пройдено статей</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ tests_completed }}</div>
+            <div class="stat-label">Пройдено тестов</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ achievements_count if achievements_count else 0 }}</div>
+            <div class="stat-label">Получено достижений</div>
+        </div>
+    </div>
+</div>
+
+<!-- Подвал с информацией о cookies -->
+<footer class="footer">
+    <div class="footer-content">
+        <p class="footer-text">Сайт использует файлы cookie для улучшения работы. Продолжая использовать сайт, вы соглашаетесь с использованием cookie-файлов.</p>
+        <p class="footer-links">
+            <a href="{{ url_for('privacy') }}">Политика конфиденциальности</a>
+        </p>
+    </div>
+</footer>
+
+<style>
+    /* Стили для подвала */
+    .footer {
+        margin-top: 3rem;
+        padding: 1rem;
+        border-top: 1px solid rgba(78, 205, 196, 0.2);
+    }
+
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .footer-text {
+        color: rgba(248, 250, 249, 0.7);
+        font-size: 0.7rem;
+        margin: 0;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+        .footer {
+            margin-top: 2rem;
+            padding: 0.8rem;
+        }
+
+        .footer-text {
+            font-size: 0.6rem;
+        }
+    }
+</style>
+{% endblock %}
